@@ -1,0 +1,54 @@
+name: ADO Repo Migration Demo
+on:
+  workflow_dispatch:
+
+permissions:
+ contents: read
+ packages: read
+ actions: read
+jobs:
+ migrate:
+   name: ADO Repo Migration Demo
+   runs-on: ubuntu-latest
+   steps:
+     - name: Checkout repo
+       uses: actions/checkout@v4
+
+     - name: Install Dependencies
+       shell: pwsh
+       env:
+        AZURE_DEVOPS_ACCESS_TOKEN: ${{ secrets.AZURE_DEVOPS_ACCESS_TOKEN }}
+        GH_TOKEN: ${{ secrets.GH_TOKEN }}
+       run: |
+         Write-Host "📦 Installing required PowerShell modules..."
+         Install-Module -Name powershell-yaml -Force -Scope CurrentUser
+         
+         Write-Host "📦 Installing GitHub CLI..."
+         # GitHub CLI is already installed on GitHub runners
+         gh --version
+         
+         Write-Host "📦 Installing gh-ado2gh extension..."
+         # Authenticate with GitHub CLI first
+         echo $env:GH_TOKEN | gh auth login --with-token
+         gh extension install github/gh-ado2gh --force
+         Write-Host "✅ gh-ado2gh installed:"
+         gh ado2gh --version
+             
+         Write-Host "✅ All dependencies installed successfully!"
+         
+     - name: Migrate Repositories
+       shell: pwsh
+       env:
+         AZURE_DEVOPS_ACCESS_TOKEN: ${{ secrets.AZURE_DEVOPS_ACCESS_TOKEN }}
+         GH_TOKEN: ${{ secrets.GH_TOKEN }}
+       continue-on-error: true
+       run: |
+        ./scripts/migrate-repos.ps1 -RepositoriesFile config/repositories.yml
+
+     - name: Migration Summary
+       shell: pwsh
+       env:
+         AZURE_DEVOPS_ACCESS_TOKEN: ${{ secrets.AZURE_DEVOPS_ACCESS_TOKEN }}
+         GH_TOKEN: ${{ secrets.GH_TOKEN }}
+       run: |
+         ./scripts/analyze.ps1 -ShowConfig

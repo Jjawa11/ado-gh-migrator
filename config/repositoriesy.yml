@@ -1,0 +1,9 @@
+repositories:
+  - name: "azure-devops-scripts"
+    ado:
+      project: "TestMigFinalADO"
+      repo: "azure-devops-scripts"
+    github:
+      repo: "azure-devops-scripts-gh"
+    migrate_pipeline: true
+    pipeline_id: 2

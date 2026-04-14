@@ -1,0 +1,9 @@
+repositories:
+  - name: "testing"
+    ado:
+      project: "TestMigFinalADO"  
+      repo: "ado-basic-dotnet"
+    github:
+      repo: "ado-basic-dotnetgh"
+    migrate_pipeline: true
+    pipeline_id: 3

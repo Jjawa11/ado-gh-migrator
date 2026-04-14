@@ -1,0 +1,18 @@
+repositories:
+  - name: "testing"
+    ado:
+      project: "TestMigFinalADO"  
+      repo: "ado-basic-dotnet"
+    github:
+      repo: "ado-basic-dotnetgh"
+    migrate_pipeline: true
+    pipeline_id: 3
+
+  - name: "azure-devops-scripts"
+    ado:
+      project: "TestMigFinalADO"
+      repo: "azure-devops-scripts"
+    github:
+      repo: "azure-devops-scripts-gh"
+    migrate_pipeline: true
+    pipeline_id: 2

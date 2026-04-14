@@ -1,0 +1,81 @@
+
+# PowerShell execution logs
+*.log
+
+# Environment and configuration files
+.env
+.env.local
+.env.production
+.env.staging
+.env.development
+.env.test
+*.env
+
+# Logging and output directories
+logs/*
+actions/src/logs/*
+dashboard/logs/*
+tmp/*
+temp/*
+output/*
+actions/src/output/*
+
+# Node.js dependencies and build artifacts
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+yarn.lock
+.npm
+.yarn
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# PowerShell specific
+*.ps1xml
+PSReadLine_profile.ps1
+
+# Migration artifacts and temporary files
+migration_summary_*.csv
+valet-*.log
+gh_out_*.txt
+gh_err_*.txt
+
+# Dashboard build artifacts
+dashboard/dist/
+dashboard/build/
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup and temporary files
+*.bak
+*.backup
+*.old
+*.orig
+*.tmp
+
+# Sensitive files
+copilot-instructions.md
+secrets.json
+credentials.json
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+

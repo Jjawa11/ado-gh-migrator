@@ -1,0 +1,42 @@
+name: Pipeline Migration
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run only (no actual migration)'
+        type: boolean
+        default: true
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup GitHub Actions Importer
+        run: |
+          gh extension install github/gh-actions-importer --force
+          echo "📦 Updating importer images..."
+          gh actions-importer update
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+
+      - name: Run Pipeline Migration
+        shell: pwsh
+        run: |
+          if ('${{ inputs.dry_run }}' -eq 'true') {
+            ./scripts/migrate-pipelines.ps1 -DryRun
+          } else {
+            ./scripts/migrate-pipelines.ps1 -Migrate
+          }
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          AZURE_DEVOPS_ACCESS_TOKEN: ${{ secrets.AZURE_DEVOPS_ACCESS_TOKEN }}
+
+      - name: Upload Results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results
+          path: tmp/

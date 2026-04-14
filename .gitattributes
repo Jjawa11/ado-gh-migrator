@@ -1,0 +1,32 @@
+# Set the default behavior to automatically handle line endings.
+* text=auto
+
+# Explicitly declare text files to be normalized and converted to native line endings on checkout.
+*.ps1    text
+*.psm1   text
+*.json   text
+*.js     text
+*.md     text
+*.html   text
+*.css    text
+*.yml    text
+*.yaml   text
+*.csv    text
+*.txt    text
+
+# Force LF line endings for shell scripts (if any).
+*.sh     text eol=lf
+
+# Declare files that will always have CRLF line endings on checkout.
+# (none needed for this project)
+
+# Denote all files that should not have line endings normalized.
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.gif    binary
+*.ico    binary
+*.pdf    binary
+*.zip    binary
+*.exe    binary
+*.dll    binary

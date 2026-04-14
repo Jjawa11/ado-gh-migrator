@@ -1,0 +1,19 @@
+# data/config.yml
+migration:
+  source:
+    azure_devops:
+      organization: "MigAutomateOrg"
+      instance_url: "https://dev.azure.com"
+      project: "TestMigFinalADO"
+  target:
+    github:
+      organization: "JayantJawa11111"
+      instance_url: "https://github.com"
+
+settings:
+  parallelism: false   # or false for sequential 
+  dry_run: false
+  timed_dry_run: false
+  validate_first: true
+  create_pull_requests: true
+  output_directory: "tmp/output"
